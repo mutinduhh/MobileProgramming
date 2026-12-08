@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/frame_blue"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <!-- ===== Task A.1  Application title ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="SCIENTIFIC CALCULATOR"
+            android:textColor="@color/calc_white"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- Settings: tap to switch between degrees and radians -->
+        <TextView
+            android:id="@+id/tvMode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="8dp"
+            android:text="⚙ DEG"
+            android:textColor="@color/calc_white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- ===== Calculator panel ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_panel"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Task A.2  Expression display + Clear -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvExpression"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_display"
+                android:ellipsize="start"
+                android:gravity="center_vertical|end"
+                android:hint="Enter expression"
+                android:maxLines="2"
+                android:minHeight="52dp"
+                android:padding="10dp"
+                android:textColor="@color/text_dark"
+                android:textSize="22sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnClear"
+                style="@style/CalcBtn.Number"
+                android:layout_width="84dp"
+                android:layout_height="52dp"
+                android:tag="cmd:CLEAR"
+                android:text="Clear" />
+        </LinearLayout>
+
+        <!-- Task A.3  Result display -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_result"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Result:"
+                    android:textColor="@color/text_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <!-- Shown when memory holds a value -->
+                <TextView
+                    android:id="@+id/tvMemory"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="M"
+                    android:textColor="@color/key_memory"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="invisible" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="start"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="0"
+                android:textColor="@color/text_dark"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- ===== Keypad (rows share the available height equally) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Row 1: memory (Task C.a) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMC" style="@style/CalcBtn.Memory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:MC" android:text="MC" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMR" style="@style/CalcBtn.Memory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:MR" android:text="MR" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMPlus" style="@style/CalcBtn.Memory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:MPLUS" android:text="M+" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMMinus" style="@style/CalcBtn.Memory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:MMINUS" android:text="M−" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMS" style="@style/CalcBtn.Memory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:MS" android:text="MS" />
+            </LinearLayout>
+
+            <!-- Row 2: trigonometry + log -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSin" style="@style/CalcBtn.Trig" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="sin(" android:text="sin" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnCos" style="@style/CalcBtn.Trig" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cos(" android:text="cos" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnTan" style="@style/CalcBtn.Trig" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="tan(" android:text="tan" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLog" style="@style/CalcBtn.Trig" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="log(" android:text="log" />
+            </LinearLayout>
+
+            <!-- Row 3: ln, sqrt, square, power -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnLn" style="@style/CalcBtn.Func" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="ln(" android:text="ln" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSqrt" style="@style/CalcBtn.Func" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="√(" android:text="√" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSquare" style="@style/CalcBtn.Func" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="²" android:text="x²" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPower" style="@style/CalcBtn.Func" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="^" android:text="xʸ" />
+            </LinearLayout>
+
+            <!-- Row 4: constants and brackets -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnPi" style="@style/CalcBtn.Const" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="π" android:text="π" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnE" style="@style/CalcBtn.Const" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="e" android:text="e" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnOpen" style="@style/CalcBtn.Const" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="(" android:text="(" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnClose" style="@style/CalcBtn.Const" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag=")" android:text=")" />
+            </LinearLayout>
+
+            <!-- Row 5 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn7" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="7" android:text="7" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn8" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="8" android:text="8" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn9" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="9" android:text="9" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDivide" style="@style/CalcBtn.Operator" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="÷" android:text="÷" />
+            </LinearLayout>
+
+            <!-- Row 6 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn4" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="4" android:text="4" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn5" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="5" android:text="5" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn6" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="6" android:text="6" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnMultiply" style="@style/CalcBtn.Operator" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="×" android:text="×" />
+            </LinearLayout>
+
+            <!-- Row 7 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn1" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="1" android:text="1" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn2" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="2" android:text="2" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn3" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="3" android:text="3" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnSubtract" style="@style/CalcBtn.Operator" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="−" android:text="−" />
+            </LinearLayout>
+
+            <!-- Row 8 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btn0" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="0" android:text="0" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDot" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="." android:text="." />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnModulus" style="@style/CalcBtn.Number" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="%" android:text="%" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAdd" style="@style/CalcBtn.Operator" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="+" android:text="+" />
+            </LinearLayout>
+
+            <!-- Row 9: control buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnAC" style="@style/CalcBtn.Clear" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:AC" android:text="AC" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnDel" style="@style/CalcBtn.Delete" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:tag="cmd:DEL" android:text="DEL" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/btnEquals" style="@style/CalcBtn.Equals" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:tag="cmd:EQ" android:text="=" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Task C.b  Calculation history -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnHistory"
+            style="@style/CalcBtn.History"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="2dp"
+            android:tag="cmd:HIST"
+            android:text="🕘  Calculation History  ▾" />
+    </LinearLayout>
+</LinearLayout>

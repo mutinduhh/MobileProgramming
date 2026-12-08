@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calc_white">#FFFFFF</color>
+    <color name="frame_blue">#0B2A8A</color>
+    <color name="panel_bg">#EAF1FB</color>
+    <color name="display_bg">#F7FAFF</color>
+    <color name="result_bg">#E3F6C8</color>
+    <color name="text_dark">#1A1A2E</color>
+    <color name="error_red">#C62828</color>
+
+    <color name="key_number">#E4E4F4</color>
+    <color name="key_operator">#F57C00</color>
+    <color name="key_memory">#7B2FD6</color>
+    <color name="key_trig">#1F5FE0</color>
+    <color name="key_func">#1E9E96</color>
+    <color name="key_const">#3DB52F</color>
+    <color name="key_clear">#D32F2F</color>
+    <color name="key_equals">#2E9E3A</color>
+</resources>
