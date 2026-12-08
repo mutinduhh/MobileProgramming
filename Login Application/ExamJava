@@ -1,0 +1,61 @@
+package com.example.studentapplication;
+
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class LoginActivity extends AppCompatActivity {
+
+    private EditText etLoginUsername, etLoginPassword;
+    private TextView tvStatusMessage;
+    private Button btnLogin;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+
+        etLoginUsername = findViewById(R.id.etLoginUsername);
+        etLoginPassword = findViewById(R.id.etLoginPassword);
+        etLoginPassword = findViewById(R.id.etLoginPassword);
+        tvStatusMessage = findViewById(R.id.tvStatusMessage);
+        btnLogin = findViewById(R.id.btnLogin);
+
+        btnLogin.setOnClickListener(v -> authenticateUser());
+    }
+
+    private void authenticateUser() {
+        String enteredUsername = etLoginUsername.getText().toString().trim();
+        String enteredPassword = etLoginPassword.getText().toString();
+
+        if (TextUtils.isEmpty(enteredUsername)) {
+            etLoginUsername.setError("Username cannot be empty");
+            return;
+        }
+        if (TextUtils.isEmpty(enteredPassword)) {
+            etLoginPassword.setError("Password cannot be empty");
+            return;
+        }
+
+        SharedPreferences prefs = getSharedPreferences(MainActivity.PREFS_NAME, MODE_PRIVATE);
+        String savedUsername = prefs.getString(MainActivity.KEY_USERNAME, "");
+        String savedPassword = prefs.getString(MainActivity.KEY_PASSWORD, "");
+        String savedFullName = prefs.getString(MainActivity.KEY_FULL_NAME, "");
+
+        if (enteredUsername.equals(savedUsername) && enteredPassword.equals(savedPassword)) {
+            String successMsg = "Login Successful! Welcome, " + savedFullName + ".";
+            tvStatusMessage.setText(successMsg);
+            Toast.makeText(this, successMsg, Toast.LENGTH_LONG).show();
+        } else {
+            String errorMsg = "Invalid Username or Password. Please try again.";
+            tvStatusMessage.setText(errorMsg);
+            Toast.makeText(this, errorMsg, Toast.LENGTH_SHORT).show();
+        }
+    }
+}
