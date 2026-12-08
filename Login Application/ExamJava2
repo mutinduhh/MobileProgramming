@@ -1,0 +1,99 @@
+package com.example.studentapplication;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    public static final String PREFS_NAME = "StudentAuthPrefs";
+    public static final String KEY_FULL_NAME = "fullName";
+    public static final String KEY_STUDENT_ID = "studentId";
+    public static final String KEY_SCHOOL = "school";
+    public static final String KEY_DEPARTMENT = "department";
+    public static final String KEY_EMAIL = "email";
+    public static final String KEY_USERNAME = "username";
+    public static final String KEY_PASSWORD = "password";
+
+    private EditText etFullName, etStudentId, etSchool, etDepartment, etEmail, etRegUsername, etRegPassword;
+    private Button btnCreateAccount;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etFullName = findViewById(R.id.etFullName);
+        etStudentId = findViewById(R.id.etStudentId);
+        etSchool = findViewById(R.id.etSchool);
+        etDepartment = findViewById(R.id.etDepartment);
+        etEmail = findViewById(R.id.etEmail);
+        etRegUsername = findViewById(R.id.etRegUsername);
+        etRegPassword = findViewById(R.id.etRegPassword);
+        btnCreateAccount = findViewById(R.id.btnCreateAccount);
+
+        btnCreateAccount.setOnClickListener(v -> registerStudent());
+    }
+
+    private void registerStudent() {
+        String fullName = etFullName.getText().toString().trim();
+        String studentId = etStudentId.getText().toString().trim();
+        String school = etSchool.getText().toString().trim();
+        String department = etDepartment.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
+        String username = etRegUsername.getText().toString().trim();
+        String password = etRegPassword.getText().toString();
+
+        if (TextUtils.isEmpty(fullName)) {
+            etFullName.setError("Full Name is required");
+            return;
+        }
+        if (TextUtils.isEmpty(studentId)) {
+            etStudentId.setError("Student ID NO is required");
+            return;
+        }
+        if (TextUtils.isEmpty(school)) {
+            etSchool.setError("School is required");
+            return;
+        }
+        if (TextUtils.isEmpty(department)) {
+            etDepartment.setError("Department/Major is required");
+            return;
+        }
+        if (TextUtils.isEmpty(email)) {
+            etEmail.setError("Email Address is required");
+            return;
+        }
+        if (TextUtils.isEmpty(username)) {
+            etRegUsername.setError("Username is required");
+            return;
+        }
+        if (TextUtils.isEmpty(password)) {
+            etRegPassword.setError("Password is required");
+            return;
+        }
+
+        SharedPreferences prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString(KEY_FULL_NAME, fullName);
+        editor.putString(KEY_STUDENT_ID, studentId);
+        editor.putString(KEY_SCHOOL, school);
+        editor.putString(KEY_DEPARTMENT, department);
+        editor.putString(KEY_EMAIL, email);
+        editor.putString(KEY_USERNAME, username);
+        editor.putString(KEY_PASSWORD, password);
+        editor.apply();
+
+        Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        startActivity(intent);
+        finish();
+    }
+}
